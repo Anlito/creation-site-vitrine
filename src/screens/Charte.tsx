@@ -323,7 +323,7 @@ function ReglagesLogo() {
 
       <div className="o-encadre-pointille">
         <span className="o-libelle o-t17">Ton équipe a déjà un logo ?</span>
-        <span className="o-aide">Image PNG ou JPG, carrée si possible.</span>
+        <span className="o-aide">Image PNG ou JPG, carrée si possible. Taille conseillée : 500 × 500 px, en PNG à fond transparent.</span>
         {erreurImport && <span className="o-aide-erreur"><Icon n="error" size={20} />Cette image ne peut pas être utilisée. Choisis un fichier PNG ou JPG.</span>}
         <div className="o-ligne-boutons">
           <button className="o-btn o-btn-secondaire" onClick={importer}><Icon n="upload" />{L.image_importee ? 'Changer de logo' : 'Importer mon logo'}</button>

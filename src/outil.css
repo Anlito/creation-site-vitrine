@@ -121,6 +121,9 @@ a:hover{color:var(--v-action-survol)}
 .o-ok-discret{gap:12px;color:var(--v-texte-2)}
 .o-aide{font-size:16px;color:var(--v-texte-2);line-height:1.35}
 .o-aide-17{font-size:17px}
+.o-taille-conseillee{display:flex;gap:6px;align-items:flex-start}
+.o-taille-conseillee strong{color:var(--v-texte);white-space:nowrap}
+.o-taille-conseillee .ic{color:var(--v-texte-2)}
 .o-aide-erreur{display:flex;gap:6px;font-size:16px;color:var(--v-erreur-texte);line-height:1.35}
 .o-aide-erreur .ic{margin-top:-1px}
 

@@ -978,6 +978,13 @@ function ChoixPage({ valeur, pages, onChange, facultatif }: { valeur: string | n
   );
 }
 
+/** Taille à donner à l'image (Canva, IA…) selon la forme de son cadre sur le site. Au-delà de 1 Mo, l'outil la ramène à 1600 px de large. */
+function tailleConseillee(forme: number | 'auto') {
+  if (forme === 'auto') return ['1600 px de large', "(la forme que tu veux : l'image s'affiche en entier)."];
+  if (forme === 5 / 2) return ['1600 × 640 px', '(bandeau très allongé, format 5:2).'];
+  return ['1200 × 900 px', '(paysage, format 4:3).'];
+}
+
 /** `forme` : rapport largeur / hauteur du cadre de l'image sur le site (4/3 par défaut), ou « auto » (image entière). */
 function ChampImage({ img, label, onChanger, onAlt, onCadrage, forme = 4 / 3, bandeau }: {
   img: Img; label: string; onChanger: () => void; onAlt: (alt: string) => void;
@@ -989,6 +996,7 @@ function ChampImage({ img, label, onChanger, onAlt, onCadrage, forme = 4 / 3, ba
   return (
     <div className="o-champ-groupe o-gap8">
       <span className="o-libelle">{label}</span>
+      <span className="o-aide o-taille-conseillee" data-testid="taille-conseillee"><Icon n="aspect_ratio" size={20} /><span>Taille conseillée : <strong>{tailleConseillee(forme)[0]}</strong> {tailleConseillee(forme)[1]}</span></span>
       <div className="o-ligne-boutons o-gap10">
         {img.src
           ? <span className="o-vignette o-vignette-cadre"><img src={img.src} alt="" style={styleCadrage(img.cadrage)} /></span>
